@@ -1,7 +1,7 @@
 /* ===========================
    SHACK MOUNTS DARK THEME
    Rugged, outdoorsy, military-style
-   with fixed top nav bar
+   with fixed top nav bar and single-page-app routing
    =========================== */
 
 /* Import military-style fonts */
@@ -84,6 +84,10 @@ a {
   color: var(--accent-soft);
 }
 
+.brand.is-active {
+  color: var(--accent-soft);
+}
+
 .main-nav {
   display: flex;
   flex: 1;
@@ -127,6 +131,17 @@ a {
   background: rgba(255, 255, 255, 0.08);
 }
 
+.main-nav a.nav-active {
+  background: rgba(249, 115, 22, 0.25);
+  color: var(--accent);
+  border-bottom: 2px solid var(--accent);
+}
+
+.main-nav a.is-active {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+}
+
 /* ------------ HERO ------------- */
 
 .hero {
@@ -136,13 +151,33 @@ a {
   justify-content: center;
   text-align: center;
   padding: 4rem 1.5rem 4.5rem;
+  position: relative;
+  overflow: hidden;
   background:
-    radial-gradient(circle at top left, #1f2933 0, #020617 55%, #020617 100%);
+    linear-gradient(120deg, rgba(2, 6, 23, 0.55), rgba(2, 6, 23, 0.35)),
+    linear-gradient(0deg, rgba(2, 6, 23, 0.35), rgba(2, 6, 23, 0.1)),
+    url('assets/coastal-hero.jpg');
+  background-size: cover;
+  background-position: center;
   border-bottom: 1px solid #111827;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top, rgba(2, 6, 23, 0.35), transparent 60%);
 }
 
 .hero__content {
   max-width: 720px;
+  position: relative;
+  z-index: 1;
+  padding: 1.5rem;
+  border-radius: 32px;
+  background: rgba(2, 6, 23, 0.25);
+  backdrop-filter: blur(4px);
+  box-shadow: 0 25px 60px rgba(2, 6, 23, 0.55);
 }
 
 .hero__eyebrow {
@@ -164,17 +199,39 @@ h1, h2, h3 {
 .hero h1 {
   font-size: clamp(2.6rem, 6vw, 3.8rem);
   margin: 0 0 1rem;
+  text-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
 }
 
 .hero__subtitle {
   color: var(--muted);
   margin-bottom: 2.25rem;
+  text-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
 }
 
 /* --------- LAYOUT WRAPPER --------- */
 
 main {
   padding: 0 1.5rem 4.5rem;
+}
+
+.page-wrapper {
+  display: none;
+  animation: fadeIn 320ms ease;
+}
+
+.page-wrapper.is-active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Generic section wrapper that centers content */
@@ -424,6 +481,18 @@ main {
 }
 
 /* ------------- RESPONSIVE ------------- */
+
+/* Single Page App: page visibility */
+.page-wrapper {
+  display: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.page-wrapper.is-active {
+  display: block;
+  opacity: 1;
+}
 
 @media (max-width: 768px) {
   body {
